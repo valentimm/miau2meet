@@ -11,7 +11,7 @@
     "db:migrate:local": "wrangler d1 migrations apply miau2meet --local",
     "db:migrate:remote": "wrangler d1 migrations apply miau2meet --remote",
     "types": "wrangler types",
-    "test": "node --experimental-strip-types --test src/lib/slots.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/slots.test.ts src/worker/origins.test.ts",
     "check": "npm test && npm run build"
   },
   "dependencies": {

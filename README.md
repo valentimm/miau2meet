@@ -41,7 +41,7 @@ src/client/                   UI pt-BR (home, conta, grade, meus eventos)
 
 Não há `DATABASE_URL`. O D1 entra pelo binding. Não invente token da Cloudflare neste repositório: `wrangler login` (ou `CLOUDFLARE_API_TOKEN` na sua máquina) fica fora do git.
 
-O domínio `miau2meet.mvalentim.dev` ainda não está ligado. Quando a zona `mvalentim.dev` estiver na Cloudflare, descomente o bloco `[[routes]]` no `wrangler.toml` e rode o deploy de novo. Até lá o Worker responde no `*.workers.dev`. O login usa o host da requisição, então o cookie funciona nos dois endereços.
+O domínio `miau2meet.mvalentim.dev` ainda não está ligado. Quando a zona `mvalentim.dev` estiver na Cloudflare, descomente o bloco `[[routes]]` no `wrangler.toml` e rode o deploy de novo. Até lá o Worker responde no `*.workers.dev`. O login usa o host da requisição (incluindo `X-Forwarded-Host` quando a Vercel faz o proxy), então o cookie funciona em `miau2meet.mvalentim.dev`, `miau2meet.vercel.app` e no `*.workers.dev`. Esses três entram em `trustedOrigins` do Better Auth; um deploy em outro host precisa ser acrescentado lá.
 
 ## Fluxo local
 

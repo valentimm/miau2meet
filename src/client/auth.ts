@@ -10,6 +10,7 @@ const MESSAGES: Record<string, string> = {
   INVALID_PASSWORD: "Senha inválida.",
   PASSWORD_TOO_SHORT: "A senha precisa ter pelo menos 8 caracteres.",
   PASSWORD_TOO_LONG: "Essa senha ficou longa demais.",
+  INVALID_ORIGIN: "Abre o miau2meet pelo endereço miau2meet.mvalentim.dev e tenta de novo.",
 };
 
 export function authMessage(error: { code?: string; message?: string } | null | undefined): string {

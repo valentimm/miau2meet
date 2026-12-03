@@ -1,10 +1,8 @@
 import { betterAuth } from "better-auth";
-
-const PRODUCTION_ORIGIN = "https://miau2meet.mvalentim.dev";
+import { publicOrigin, trustedOrigins } from "./origins";
 
 export function createAuth(env: Env, request: Request) {
-  const origin = new URL(request.url).origin;
-  const trusted = new Set([origin, PRODUCTION_ORIGIN, env.BETTER_AUTH_URL]);
+  const origin = publicOrigin(request);
   return betterAuth({
     appName: "miau2meet",
     baseURL: origin,
@@ -15,7 +13,7 @@ export function createAuth(env: Env, request: Request) {
       minPasswordLength: 8,
       autoSignIn: true,
     },
-    trustedOrigins: [...trusted].filter((value): value is string => Boolean(value)),
+    trustedOrigins: trustedOrigins(request, env),
     session: {
       cookieCache: {
         enabled: true,
